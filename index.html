@@ -1,0 +1,516 @@
+<!doctype html>
+
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blurt</title>
+
+  <!-- Google Font -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#00162c;  
+      --card:#001f3f; 
+      --text:#f5f0e1; 
+      color-scheme:dark;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:"Momo Trust Display",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      background:var(--bg);
+      overflow:hidden;
+      touch-action:manipulation;
+      user-select:none;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .card{
+      position:relative;
+      z-index:1;
+      width:90vw;
+      max-width:520px;
+      height:75vh;
+      max-height:700px;
+      border-radius:28px;
+      border:9px solid var(--text);
+      box-shadow:0 8px 36px rgba(0,0,0,0.65);
+      cursor:pointer;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition: transform 0.4s ease;
+      will-change: transform;
+    }
+
+    .half-top, .half-bottom {
+    width:100%;
+    height:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-weight:600;
+    font-size:clamp(40px, 10vw, 60px);
+    line-height:1.1;
+    word-wrap:break-word;
+    box-sizing: border-box;
+    padding: 0;
+    }
+
+
+
+    .half-top {
+      background: var(--text);  
+      color: var(--card);      
+    }
+
+    .half-bottom {
+      background: var(--card);   
+      color: var(--text);        
+      transform: rotate(180deg);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .slide-out-right {
+      transform: translateX(120%) rotate(10deg);
+    }
+
+    .slide-out-left {
+      transform: translateX(-120%) rotate(-10deg);
+    }
+
+    .reset {
+      transform: none;
+    }
+
+  </style>
+
+</head>
+<body>
+  <div id="card" class="card">
+    <div class="half-top" id="themeTop">BLURT</div>
+    <div class="half-bottom" id="themeBottom">BLURT</div>
+  </div>
+
+  <script>
+    const THEMES_KEY = 'blurt_used_v4';
+    const card = document.getElementById('card');
+    const topEl = document.getElementById('themeTop');
+    const bottomEl = document.getElementById('themeBottom');
+
+  const themes = [
+    "Lo tocchiamo tutti i giorni",
+    "Vorremmo mangiarlo tutti i giorni",
+    "Un nome per un cucciolo",
+    "Una professione",
+    "Qualcosa che mette ansia",
+    "Cosa trovi in una borsa",
+    "Cosa trovi in frigo",
+    "Qualcosa che si rompe spesso",
+    "Oggetto utile in vacanza",
+    "Qualcosa che si perde facilmente",
+    "Un vizio",
+    "Un posto affollato",
+    "Qualcosa che fa male",
+    "Un gioco da cortile",
+    "Cibo da mangiare con le mani",
+    "Qualcosa che si accende",
+    "Oggetto da scrivania",
+    "Cosa che fa rumore",
+    "Un super potere",
+    "Qualcosa che si compra online",
+    "Oggetto che porti a scuola",
+    "Cosa che si trova al mare",
+    "Cosa che si trova in montagna",
+    "Qualcosa che si regala",
+    "Un mezzo di trasporto",
+    "Cosa che sa di schifo",
+    "Cosa che profuma",
+    "Vestito elegante",
+    "Tipo di scarpa",
+    "Una cosa che si piega",
+    "Qualcosa che galleggia",
+    "Una cosa che si beve",
+    "Una cosa che si mangia fredda",
+    "Una cosa che si mangia calda",
+    "Qualcosa che si riceve per posta",
+    "Una ricorrenza",
+    "Qualcosa che fa arrabbiare",
+    "Un incubo ricorrente",
+    "Una cosa appiccicosa",
+    "Una cosa puzzolente",
+    "Una cosa che si può rompere con un colpo",
+    "Una cosa che si può gonfiare",
+    "Un animale domestico strano",
+    "Oggetto tecnologico",
+    "Qualcosa che usi in cucina",
+    "Una marca famosa",
+    "Una parola che fa ridere",
+    "Qualcosa che si può cadere da",
+    "Una cosa che usi quando piove",
+    "Cibo da fast food",
+    "Oggetto da palestra",
+    "Una cosa che si trova in bagno",
+    "Un modo per salutare",
+    "Una bevanda analcolica",
+    "Qualcosa che ti sveglia",
+    "Un posto dove non vuoi andare",
+    "Un luogo romantico",
+    "Qualcosa che si scioglie",
+    "Un ingrediente comune",
+    "Oggetto che si apre",
+    "Cosa trovi in cantina",
+    "Cosa trovi in soffitta",
+    "Un regalo imbarazzante",
+    "Una fonte di rumore fastidioso",
+    "Qualcosa che si tira",
+    "Qualcosa che si spinge",
+    "Cosa che si indossa sulla testa",
+    "Qualcosa che si costruisce",
+    "Oggetto che si trasporta con cura",
+    "Una cosa tonda",
+    "Una cosa quadrata",
+    "Una cosa che gratta",
+    "Un posto dove aspettare",
+    "Una cosa rovente",
+    "Una cosa gelida",
+    "Un lavoro sporco",
+    "Oggetto che usi per pulire",
+    "Cosa che si accartoccia",
+    "Qualcosa che si taglia",
+    "Una cosa che si annoda",
+    "Cosa che si appende",
+    "Un piatto tipico italiano",
+    "Una verdura verde",
+    "Un frutto dolce",
+    "Una cosa che si trova nel portafogli",
+    "Un hobby costoso",
+    "Un hobby economico",
+    "Tipo di danza",
+    "Tipo di pane",
+    "Oggetto da campeggio",
+    "Cosa che porti in valigia",
+    "Oggetto che usi per scrivere",
+    "Una lingua straniera",
+    "Cosa che si stringe",
+    "Un materiale",
+    "Qualcosa che si appiccica ai denti",
+    "Una serie TV famosa",
+    "Un cartone animato",
+    "Un'app sul telefono",
+    "Un posto rumoroso",
+    "Un posto silenzioso",
+    "Una cosa che si spolvera",
+    "Cibo da colazione",
+    "Cibo da cena",
+    "Oggetto da bar",
+    "Qualcosa che bevi a capodanno",
+    "Cosa trovi in una valigetta",
+    "Qualcosa che si scolpisce",
+    "Un gioco da tavolo",
+    "Un videogioco famoso",
+    "Un personaggio storico",
+    "Un animale marino",
+    "Un animale volante",
+    "Qualcosa che trovi in macchina",
+    "Oggetto da giardino",
+    "Cosa che usi per tagliare",
+    "Oggetto da ufficio",
+    "Cosa che puoi congelare",
+    "Una cosa che pesa molto",
+    "Una cosa leggerissima",
+    "Qualcosa che si misura",
+    "Una cosa che si stampa",
+    "Oggetto che si avvita",
+    "Qualcosa che si cuoce",
+    "Un frutto tropicale",
+    "Cosa che si trova allo stadio",
+    "Un oggetto vintage",
+    "Qualcosa che si scrosta",
+    "Cosa che si condivide",
+    "Un animale del bosco",
+    "Un fastidio quotidiano",
+    "Una celebrità",
+    "Una cosa da evitare",
+    "Qualcosa che puzza in frigo",
+    "Un tipo di dolce",
+    "Una cosa croccante",
+    "Una cosa morbida",
+    "Una cosa che si gratina",
+    "Un posto dove si cammina scalzi",
+    "Cosa che si può masticare",
+    "Qualcosa che si legge",
+    "Una cosa che vibra",
+    "Cosa che si illumina",
+    "Una cosa che si ricarica",
+    "Qualcosa che trovi sulla scrivania",
+    "Una cosa che cade dal cielo",
+    "Cosa che si tira fuori dal portafogli",
+    "Un'emozione positiva",
+    "Un'emozione negativa",
+    "Cosa che fai appena sveglio",
+    "Cosa che fai prima di dormire",
+    "Qualcosa che ti fa ridere da bambino",
+    "Una cosa che si arrotola",
+    "Un accessorio di moda",
+    "Oggetto che usi in bagno",
+    "Un posto dove serve silenzio",
+    "Un rumore fastidioso",
+    "Cosa che si impila",
+    "Un tipo di formaggio",
+    "Un animale che fa paura",
+    "Un animale dolce",
+    "Cosa che si asciuga",
+    "Cosa che si lava",
+    "Oggetto che suona",
+    "Oggetto che si ruota",
+    "Una cosa che si passa",
+    "Un condimento",
+    "Un dolcetto",
+    "Oggetto da picnic",
+    "Cosa che si conserva",
+    "Oggetto che si usa con due mani",
+    "Una cosa che fa scivolare",
+    "Un mostro famoso",
+    "Un supereroe",
+    "Un cattivo di film",
+    "Una cosa che si agita",
+    "Una cosa che esplode",
+    "Oggetto che vibra",
+    "Oggetto che rimbalza",
+    "Una cosa che si tende",
+    "Una cosa che si infila",
+    "Qualcosa che premi",
+    "Una cosa che morde",
+    "Un evento sportivo",
+    "Cosa che si canta",
+    "Oggetto che fa click",
+    "Qualcosa che si lancia",
+    "Una cosa trasparente",
+    "Una cosa colorata",
+    "Una cosa gigante",
+    "Una cosa minuscola",
+    "Cosa che si colleziona",
+    "Oggetto che usi per aprire",
+    "Un gioco da festa",
+    "Una parola complicata",
+    "Oggetto che si può rompere accidentalmente",
+    "Una cosa rumorosa al mattino",
+    "Cosa che si impasta",
+    "Una cosa che scotta",
+    "Oggetto da spiaggia",
+    "Un posto dove si fa fila",
+    "Una cosa che cade sempre",
+    "Oggetto che si tira fuori da un cassetto",
+    "Cosa che fai quando sei nervoso",
+    "Qualcosa che si regge in equilibrio",
+    "Un animale con le zampe lunghe",
+    "Una cosa che si appoggia",
+    "Qualcosa che si aggancia",
+    "Oggetto che fa luce",
+    "Qualcosa che si spezza",
+    "Un oggetto che non vuoi rompere",
+    "Cosa che fa saltare",
+    "Oggetto con ruote",
+    "Una cosa che si stropiccia",
+    "Qualcosa che si può accarezzare",
+    "Cosa che si taglia a fette",
+    "Una cosa appesa al muro",
+    "Oggetto che si stringe con due dita",
+    "Qualcosa che si beve al bar",
+    "Un oggetto che aiuta a dormire",
+    "Qualcosa che si mette in tasca",
+    "Un luogo freddissimo",
+    "Un luogo rovente",
+    "Oggetto che si scuote",
+    "Cibo da sagre e feste",
+    "Qualcosa che si mastica a lungo",
+    "Una cosa che si arrampica",
+    "Qualcosa che si incolla",
+    "Oggetto che si piega a metà",
+    "Cosa che fa girare la testa",
+    "Qualcosa che può farti cadere",
+    "Un odore terribile",
+    "Un odore buonissimo",
+    "Un oggetto che contiene liquido",
+    "Una cosa che usi al computer",
+    "Qualcosa che si apre e si chiude",
+    "Oggetto che può graffiare",
+    "Un posto misterioso",
+    "Qualcosa che brilla",
+    "Un oggetto che si avvolge",
+    "Una cosa che si lancia e ritorna",
+    "Oggetto che si indossa",
+    "Cosa che si può lucidare",
+    "Qualcosa che si spreme",
+    "Cosa che si asciuga col tempo",
+    "Una cosa che si soffia",
+    "Oggetto che si può condividere",
+    "Qualcosa che si beve freddo",
+    "Qualcosa che si beve caldo",
+    "Una cosa che traballa",
+    "Oggetto che si tira su",
+    "Qualcosa che si spacca in due",
+    "Una cosa che si mescola",
+    "Cosa che si deve scuotere prima dell’uso",
+    "Qualcosa che emette fumo",
+    "Oggetto che protegge",
+    "Una cosa che scolora",
+    "Una cosa che si può perdere facilmente",
+    "Oggetto che trovi in tasca senza ricordartelo",
+    "Qualcosa che fa festa",
+    "Un cibo troppo dolce",
+    "Un cibo troppo salato",
+    "Cosa che fa fare una brutta figura",
+    "Una cosa che gratifica",
+    "Oggetto che si ricarica via cavo",
+    "Qualcosa di inutile ma divertente",
+    "Oggetto che usi in viaggio",
+    "Qualcosa che fa rumore quando cade",
+    "Una cosa che si appoggia al viso",
+    "Oggetto che si regola",
+    "Un gesto di cortesia",
+    "Una cosa che si indossa solo d’inverno",
+    "Una cosa che si indossa solo d’estate",
+    "Qualcosa che serve per contare",
+    "Oggetto che tiene caldo",
+    "Cosa che si può rompere stringendo troppo",
+    "Una cosa che si può sciogliere in acqua",
+    "Cosa che si può mordere senza denti",
+    "Un cibo piccante",
+    "Una cosa che fa molta polvere",
+    "Oggetto che si lava poco",
+    "Qualcosa che si sposta spesso",
+    "Una cosa che si appende al collo",
+    "Oggetto che si tira via con forza",
+    "Qualcosa che è vietato",
+    "Oggetto che si usa al buio",
+    "Cosa che dà fastidio al tatto",
+    "Una cosa che si appiattisce",
+    "Qualcosa che si lancia lontano",
+    "Cosa che si può mordere ma non mangiare",
+    "Oggetto che si incastra",
+    "Qualcosa che si può masticare all'infinito",
+    "Una cosa che si schiaccia",
+    "Oggetto che si usa per misurare",
+    "Qualcosa che si indossa ai piedi",
+    "Oggetto che si tiene in mano a lungo",
+    "Una cosa che rovina un appuntamento",
+    "Qualcosa che si sporca subito",
+    "Una cosa che ti sveglia di notte",
+    "Oggetto che si allunga",
+    "Qualcosa che si accarezza",
+    "Una cosa che si sistema davanti allo specchio",
+    "Oggetto che si usa per guardare meglio",
+    "Qualcosa che si usa a scuola",
+    "Una cosa che si usa a teatro",
+    "Oggetto che si può piegare in mille modi",
+    "Qualcosa che fa sudare",
+    "Una cosa che ti fa ridere solo a pensarci",
+    "Qualcosa che si trova nella tasca di un cappotto",
+    "Oggetto che salva la giornata",
+    "Qualcosa che rovina la giornata",
+    "Una cosa che si gira",
+    "Oggetto che occupa troppo spazio",
+    "Una cosa che rimbalza male",
+    "Oggetto che si strattona",
+    "Qualcosa che si mangia senza mani",
+    "Oggetto che protegge dal sole",
+    "Una cosa che spaventa i bambini",
+    "Qualcosa che spaventa gli adulti",
+    "Una cosa che si asciuga al vento",
+    "Oggetto che si riempie",
+    "Qualcosa che si graffia",
+    "Una cosa che si strappa",
+    "Oggetto che si conserva per anni",
+    "Qualcosa che si regala ai bambini",
+    "Una cosa che si regala agli adulti",
+    "Qualcosa che fa dormire",
+    "Oggetto che si colpisce",
+    "Cosa che si rompe e fa rumore",
+    "Qualcosa che si avvita",
+    "Oggetto che si incastra e non esce più",
+    "Cosa che si lancia senza guardare",
+    "Qualcosa che si agita quando sei nervoso",
+    "Oggetto che fa scena",
+    "Qualcosa che cade sempre dal tavolo",
+    "Una cosa che si stringe per non perdere",
+    "Oggetto che non trova mai posto",
+    "Qualcosa che si trova in tutte le case",
+    "Oggetto misterioso nel cassetto",
+    "Qualcosa che suona quando vibra",
+    "Una cosa che salva nelle emergenze",
+    "Oggetto che perdi sempre",
+    "Qualcosa che tieni per ricordo",
+    "Oggetto che rovina le tasche",
+    "Qualcosa che si schiaccia sotto il peso",
+    "Una cosa che si apre e fa felicità",
+    "Qualcosa che si apre e fa paura",
+    "Oggetto che non deve bagnarsi",
+    "Cosa che si scollega sempre",
+    "Qualcosa che resta sempre sporco",
+    "Oggetto che esiste in mille versioni",
+    "Una cosa che si ruba nei film",
+    "Oggetto che si passa di mano in mano",
+    "Qualcosa che si tocca con un dito",
+    "Una cosa che si stira",
+    "Qualcosa che non puoi rompere",
+    "Oggetto che si usa una volta all'anno",
+    "Qualcosa che si usa una volta e basta"
+  ];
+
+    let used = new Set(JSON.parse(localStorage.getItem(THEMES_KEY) || "[]"));
+
+    function saveUsed(){
+      localStorage.setItem(THEMES_KEY, JSON.stringify([...used]));
+    }
+
+    function show(text){
+      topEl.textContent = text;
+      bottomEl.textContent = text;
+    }
+
+    function nextTheme(){
+      if(themes.length===0){ show("Nessun tema"); return; }
+
+      let pool = themes.map((t,i)=>({t,i})).filter(x=>!used.has(x.i));
+      if(pool.length===0){
+        used.clear();
+        pool = themes.map((t,i)=>({t,i}));
+      }
+
+      const pick = pool[Math.floor(Math.random()*pool.length)];
+      used.add(pick.i);
+      saveUsed();
+
+      const dir = Math.random() > 0.5 ? 'right' : 'left';
+      card.classList.add(`slide-out-${dir}`);
+
+      setTimeout(() => {
+        card.classList.remove(`slide-out-${dir}`);
+        show(pick.t);
+        card.classList.add('reset');
+        setTimeout(()=>card.classList.remove('reset'),50);
+      }, 400);
+    }
+
+    card.addEventListener('click', nextTheme);
+    document.addEventListener('keydown', e=>{
+      if(e.key===' '||e.key==='Enter') nextTheme();
+    });
+  </script>
+
+</body>
+</html>
